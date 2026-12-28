@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Spawn More MMR</title>
+<meta name="description" content="Paste a ShieldBattery profile link and see MMR, win rate and matchups over time for ranked 1v1.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/overlord.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;550&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<div class="page" id="page" data-state="empty">
+<header class="top">
+  <img src="/overlord.svg" alt="" class="overlord" width="120" height="112">
+  <div class="top-text">
+    <h1><a href="/">Spawn More MMR</a></h1>
+    <p>See how a ShieldBattery ladder climb is really going. Ranked 1v1 only.</p>
+  </div>
+  <form id="form" novalidate>
+    <label for="link">ShieldBattery profile link</label>
+    <div class="ask">
+      <input id="link" name="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://shieldbattery.net/users/…" aria-describedby="message">
+      <button type="submit" id="spawn">Spawn</button>
+    </div>
+    <p id="message" class="message" role="alert"></p>
+  </form>
+</header>
+
+<div class="loading" id="loading" hidden>
+  <svg class="egg" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 3C36 3 44 20 44 33S35 54 24 54 4 46 4 33 12 3 24 3Z" fill="#7d4bb5"/><path d="M24 3C36 3 44 20 44 33S35 54 24 54c8-4 13-11 13-22S32 8 24 3Z" fill="#5c3390"/><path d="M13 22c2-5 5-8 8-9M12 36c3 5 7 8 12 8" fill="none" stroke="#e9a6d8" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="29" r="4" fill="#e9a6d8"/></svg>
+  <div class="loading-text"><p id="loading-line" role="status"></p><progress id="bar" max="1" value="0" aria-label="Games loaded"></progress><p class="note" id="loading-note"></p></div>
+</div>
+
+<main id="dash" class="dash" hidden>
+  <header>
+    <h2 class="name" id="name"></h2>
+    <p class="lede" id="summary"></p>
+    <div class="ctl">
+      <label id="race-label" hidden>Playing <select id="race"></select></label>
+      <label>Games <select id="range"><option value="0">All</option><option value="100">Last 100</option><option value="50">Last 50</option><option value="25">Last 25</option></select></label>
+      <label>Rolling average <select id="window"><option value="10">10 games</option><option value="20">20 games</option><option value="30">30 games</option><option value="50">50 games</option></select></label>
+    </div>
+    <p class="note" id="updated"></p>
+  </header>
+
+  <section class="figs" id="figs" aria-label="Headline figures"></section>
+
+  <section>
+    <h3>MMR after each game</h3>
+    <p class="note" id="mmr-note"></p>
+    <div class="chart tall" id="c-mmr"></div>
+  </section>
+
+  <div class="two">
+    <section><h3>Win rate, all matchups</h3><p class="note">Over the previous <span data-w></span> games. The line at 50% is break-even.</p><div class="chart" id="c-win"></div></section>
+    <section><h3>Win rate by matchup</h3><p class="note">Over the previous <span data-w></span> games of that matchup.</p><div class="chart" id="c-win-m"></div></section>
+    <section data-apm hidden><h3>APM, all matchups</h3><p class="note">Average of the previous <span data-w></span> games.</p><div class="chart" id="c-apm"></div></section>
+    <section data-apm hidden><h3>APM by matchup</h3><p class="note">Average of the previous <span data-w></span> games of that matchup.</p><div class="chart" id="c-apm-m"></div></section>
+  </div>
+
+  <section>
+    <h3>Matchup totals</h3>
+    <p class="note" id="matchup-note"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Matchup totals"><table id="t-matchups"></table></div>
+  </section>
+  <section>
+    <h3>Latest 15 games</h3>
+    <p class="note">Opponent MMR is what they had going into the game.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Latest games"><table id="t-recent"></table></div>
+  </section>
+</main>
+<footer class="note">A fan project. Not affiliated with ShieldBattery or Blizzard.</footer>
+</div>
+<script src="/d3.min.js"></script>
+<script src="/app.js"></script>
+</body></html>
