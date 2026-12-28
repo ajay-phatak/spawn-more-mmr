@@ -1,7 +1,7 @@
 # Spawn More MMR
 
 Paste a ShieldBattery profile link, hit Spawn, and see that player's ranked 1v1 MMR, win rate and matchups over time.
-Grew out of `starcraft-maps/ladder-tracker`. Planned for Vercel (static `public/` plus one function) with a Neon Postgres database.
+Grew out of `starcraft-maps/ladder-tracker`. Runs on Vercel (static `public/` plus one function) with a free Neon Postgres database.
 
 ## Run it
 `npm install`, `npm run dev`, then http://localhost:3210. Without `DATABASE_URL` it keeps games in a local file database in `.data/`
@@ -22,4 +22,7 @@ Grew out of `starcraft-maps/ladder-tracker`. Planned for Vercel (static `public/
 - APM is 0 in the API for current games, so the APM sections stay hidden until a game has one. Games already saved without APM are not
   fetched again: once ShieldBattery fills it in for old games, set `detailed = false` on those rows.
 - `vercel.json` asks search engines not to list the site (`noindex`). Remove that header at launch.
-- Not tried yet: Neon and Vercel themselves. The tables are created on the first request.
+
+## Hosting
+Every push to `main` deploys to the Vercel project `spawn-more-mmr`. The database is `spawn-more-mmr-db` (Neon, free plan), added from the
+project's Storage page, which sets `DATABASE_URL`. The tables are created on the first request.
